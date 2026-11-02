@@ -1,0 +1,69 @@
+{
+  "name": "xc-glr-r2",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Receives F5 Distributed Cloud Global Log Receiver batches and stores them in R2",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types --strict-vars=false",
+    "lint": "biome check",
+    "test": "bun test",
+    "check": "wrangler types --strict-vars=false && tsc && biome check && bun test && wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "LOGS": {
+        "description": "R2 bucket that receives one object per batch."
+      },
+      "STREAMS": {
+        "description": "KV namespace that holds the streams managed on the `/admin` page."
+      },
+      "XC_LOG_TOKEN": {
+        "description": "Recommended. One or more tokens, separated by commas or spaces, that XC Global Log Receivers send in the `Authorization` header. Generate each with `openssl rand -hex 32`. When empty, the Worker accepts requests without a token."
+      },
+      "ADMIN_TOKEN": {
+        "description": "Optional. Token for the `/admin` console, where streams with their own tokens and settings are managed. With `ACCESS_AUD` set, the console works without it. When both are empty, the console is turned off."
+      },
+      "ACCESS_AUD": {
+        "description": "Optional audience tags of the Cloudflare Access applications that protect `/admin`. When set, the console accepts only requests that Access authenticated for one of them."
+      },
+      "ACCESS_TEAM_DOMAIN": {
+        "description": "Optional Cloudflare Access team domain, such as `example.cloudflareaccess.com`. Required when a self-hosted Access application on a hostname or path protects `/admin`."
+      },
+      "INGEST_PATH": {
+        "description": "Optional path, such as `/ingest-7f3c9a`. Requests for other paths receive `404`."
+      },
+      "KEEP_NAMESPACE": {
+        "description": "Optional XC namespace. Records from other namespaces are discarded. Records without a namespace, such as DNS request logs, are kept."
+      },
+      "R2_PREFIX": {
+        "description": "Key prefix for stored objects. `{type}` becomes the log type of the batch, such as `request-logs` or `security-events`. Empty stores them at the bucket root."
+      },
+      "COMPRESSION": {
+        "description": "`gzip` or `uncompressed`."
+      },
+      "OUTPUT_TYPE": {
+        "description": "`ndjson` or `csv`. CSV output requires `FIELD_NAMES`."
+      },
+      "TIMESTAMP_FORMAT": {
+        "description": "Empty keeps the values XC sends, or one of `unixnano`, `unix`, `rfc3339`, `rfc3339ms`, `rfc3339ns` to convert top-level timestamps."
+      },
+      "FIELD_NAMES": {
+        "description": "Optional list of top-level fields to keep, in order."
+      },
+      "FILTER": {
+        "description": "Optional Logpush-style filters as JSON, keyed by log type, such as {\"request-logs\": {\"where\": …}}."
+      },
+      "MTLS_FINGERPRINTS": {
+        "description": "Optional SHA-256 fingerprints of the accepted client certificates. Requires a custom domain with mTLS."
+      }
+    }
+  }
+}

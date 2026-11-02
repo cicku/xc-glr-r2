@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "xc-glr-r2",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "r2_buckets": [
+    { "binding": "LOGS" }
+  ],
+  "kv_namespaces": [
+    { "binding": "STREAMS" }
+  ],
+  "vars": {
+    "INGEST_PATH": "",
+    "KEEP_NAMESPACE": "",
+    "R2_PREFIX": "{type}",
+    "COMPRESSION": "gzip",
+    "OUTPUT_TYPE": "ndjson",
+    "TIMESTAMP_FORMAT": "",
+    "FIELD_NAMES": [],
+    "FILTER": "",
+    "MTLS_FINGERPRINTS": [],
+    "ACCESS_AUD": [],
+    "ACCESS_TEAM_DOMAIN": ""
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "issues": { "enabled": true },
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

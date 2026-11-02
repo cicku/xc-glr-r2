@@ -1,0 +1,2020 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)" />
+    <title>xc-glr-r2 · Admin console</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230067df'/%3E%3Cg fill='%23fff'%3E%3Crect x='4' y='13' width='2' height='5' rx='.75'/%3E%3Crect x='7' y='11' width='2' height='7' rx='.75'/%3E%3Crect x='10' y='14' width='2' height='4' rx='.75'/%3E%3Crect x='16' y='12' width='2' height='6' rx='.75'/%3E%3Crect x='19' y='14' width='2' height='4' rx='.75'/%3E%3Crect x='4' y='19.5' width='17' height='1.25' rx='.625' opacity='.6'/%3E%3C/g%3E%3Crect x='13' y='4.5' width='2' height='13.5' rx='.75' fill='%23fbb636'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: oklch(0.985 0.003 258);
+        --surface: oklch(1 0 0);
+        --surface-muted: oklch(0.975 0.004 258);
+        --hover: oklch(0.955 0.006 258);
+        --text: oklch(0.23 0.015 258);
+        --body: oklch(0.36 0.014 258);
+        --muted: oklch(0.52 0.014 258);
+        --placeholder: oklch(0.62 0.012 258);
+        --ring: oklch(0.3 0.03 258 / 0.16);
+        --line: oklch(0.915 0.007 258);
+        --accent: oklch(0.54 0.2 258);
+        --accent-strong: oklch(0.48 0.17 258);
+        --accent-text: var(--accent);
+        --danger: oklch(0.55 0.2 27);
+        --danger-strong: oklch(0.49 0.18 27);
+        --danger-text: var(--danger);
+        --ok: oklch(0.6 0.15 152);
+        --shadow: 0 1px 2px oklch(0.3 0.03 258 / 0.08);
+        --control: 36px;
+        --nav-item: 34px;
+        --field-size: 14px;
+        --mono-size: 13px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: oklch(0.175 0.008 258);
+          --surface: oklch(0.215 0.01 258);
+          --surface-muted: oklch(0.245 0.011 258);
+          --hover: oklch(0.275 0.012 258);
+          --text: oklch(0.97 0.004 258);
+          --body: oklch(0.89 0.008 258);
+          --muted: oklch(0.72 0.012 258);
+          --placeholder: oklch(0.58 0.012 258);
+          --ring: oklch(1 0 0 / 0.13);
+          --line: oklch(1 0 0 / 0.09);
+          --accent: oklch(0.55 0.19 258);
+          --accent-strong: oklch(0.5 0.18 258);
+          --accent-text: oklch(0.74 0.12 258);
+          --danger: oklch(0.56 0.19 27);
+          --danger-strong: oklch(0.5 0.18 27);
+          --danger-text: oklch(0.72 0.14 25);
+          --ok: oklch(0.7 0.16 152);
+          --shadow: 0 1px 2px oklch(0 0 0 / 0.35);
+        }
+      }
+      @media (max-width: 640px), (pointer: coarse) {
+        :root {
+          --control: 44px;
+          --nav-item: 44px;
+          --field-size: 16px;
+          --mono-size: 16px;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--body);
+        font:
+          14px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      code,
+      textarea,
+      .mono,
+      .preview {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      code {
+        font-size: 13px;
+      }
+      svg {
+        flex: none;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: var(--control);
+        padding: 0 12px 1px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow:
+          0 0 0 1px var(--ring),
+          var(--shadow);
+        font: inherit;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:hover {
+        background: var(--hover);
+      }
+      .primary {
+        background: var(--accent);
+        color: #ffffff;
+        box-shadow:
+          0 0 0 1px var(--accent-strong),
+          var(--shadow);
+      }
+      .primary:hover {
+        background: var(--accent-strong);
+      }
+      .danger {
+        background: var(--danger);
+        color: #ffffff;
+        box-shadow:
+          0 0 0 1px var(--danger-strong),
+          var(--shadow);
+      }
+      .danger:hover,
+      .danger.armed {
+        background: var(--danger-strong);
+      }
+      .quiet {
+        background: transparent;
+        box-shadow: none;
+      }
+      .remove {
+        color: var(--danger-text);
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: var(--control);
+        padding: 0 12px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 0 0 1px var(--ring);
+        font: inherit;
+        font-size: var(--field-size);
+      }
+      textarea {
+        min-height: 88px;
+        padding: 8px 12px;
+        font-size: var(--mono-size);
+        resize: vertical;
+      }
+      input[readonly] {
+        background: var(--surface-muted);
+      }
+      ::placeholder {
+        color: var(--placeholder);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .switch {
+        position: relative;
+        flex: none;
+        width: 36px;
+        min-height: 0;
+        height: 20px;
+        padding: 0;
+        border-radius: 999px;
+        background: var(--line);
+        box-shadow: inset 0 0 0 1px var(--ring);
+        appearance: none;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .switch::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+        transition: transform 0.15s;
+      }
+      .switch:checked {
+        background: var(--accent);
+      }
+      .switch:checked::before {
+        transform: translateX(16px);
+      }
+      button:disabled,
+      .switch:disabled {
+        cursor: progress;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+      .app:not([hidden]) {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        min-height: 100dvh;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        height: 100dvh;
+        padding: 12px;
+        border-right: 1px solid var(--ring);
+        background: var(--page);
+        overflow-y: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 34px;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .mark {
+        width: 24px;
+        height: 24px;
+        color: var(--accent);
+      }
+      .role {
+        padding: 1px 8px;
+        border-radius: 999px;
+        box-shadow: 0 0 0 1px var(--ring);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .nav-label {
+        padding: 14px 12px 6px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .nav-list {
+        display: grid;
+        gap: 2px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .nav-item {
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-height: var(--nav-item);
+        padding: 0 12px;
+        background: transparent;
+        box-shadow: none;
+        font-size: 13px;
+      }
+      .nav-item[aria-current="true"] {
+        background: var(--hover);
+      }
+      .nav-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .dot {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--placeholder);
+      }
+      .dot.on {
+        background: var(--ok);
+      }
+      .sidebar-foot {
+        margin-top: auto;
+        padding: 12px 12px 4px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 58px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--ring);
+        background: var(--page);
+      }
+      .menu {
+        display: none;
+        width: var(--control);
+        padding: 0;
+      }
+      .crumbs {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        color: var(--muted);
+      }
+      .identity {
+        max-width: 240px;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 13px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .crumbs strong {
+        overflow: hidden;
+        color: var(--text);
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .page-head,
+      .content {
+        width: 100%;
+        max-width: 868px;
+        margin: 0 auto;
+        padding-inline: 24px;
+      }
+      .page-head {
+        padding-top: 28px;
+        padding-bottom: 20px;
+      }
+      .page-head h1 {
+        color: var(--text);
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 36px;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+      .page-head p {
+        margin-top: 6px;
+        color: var(--muted);
+      }
+      .title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: 0 0 0 1px var(--ring);
+        color: var(--body);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .content {
+        display: grid;
+        gap: 20px;
+        padding-bottom: 48px;
+      }
+      .card {
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow:
+          0 0 0 1px var(--ring),
+          var(--shadow);
+      }
+      .card-head {
+        padding: 20px 24px 0;
+      }
+      .card-head h2,
+      .split h2 {
+        margin-bottom: 4px;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .card-head p,
+      .hint {
+        color: var(--muted);
+      }
+      .card-body {
+        padding: 16px 24px 24px;
+      }
+      .card-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 12px 24px;
+        border-top: 1px solid var(--line);
+        border-radius: 0 0 8px 8px;
+        background: var(--surface-muted);
+      }
+      .setting {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        align-items: start;
+        gap: 8px 24px;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+      }
+      .setting:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      .setting:last-child {
+        padding-bottom: 0;
+      }
+      .setting.wide {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .setting.toggle {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        cursor: pointer;
+      }
+      .setting-text {
+        display: grid;
+        gap: 2px;
+      }
+      .setting-text strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .setting-text span {
+        color: var(--muted);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .setting-text code {
+        white-space: nowrap;
+      }
+      .setting-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .link {
+        min-height: 0;
+        padding: 2px 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--accent-text);
+      }
+      .link:hover {
+        background: transparent;
+        text-decoration: underline;
+      }
+      .builder {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+      .conditions,
+      .condition-labels,
+      .condition {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: center;
+      }
+      .conditions {
+        row-gap: 6px;
+      }
+      .joiner,
+      .preview-label,
+      .preview {
+        grid-column: 1 / -1;
+      }
+      .condition-labels span,
+      .preview-label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .condition-actions {
+        display: flex;
+        gap: 6px;
+      }
+      .icon-button {
+        width: var(--control);
+        padding: 0;
+        color: var(--muted);
+      }
+      .icon-button:hover {
+        color: var(--danger-text);
+      }
+      .joiner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .joiner.or::after {
+        content: "";
+        flex: 1;
+        border-top: 1px dashed var(--line);
+      }
+      .preview-label {
+        margin-top: 8px;
+      }
+      .preview {
+        margin: 0;
+        padding: 10px 12px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        border-radius: 8px;
+        background: var(--surface-muted);
+        box-shadow: inset 0 0 0 1px var(--line);
+        color: var(--body);
+        font-size: 13px;
+      }
+      .field-stack {
+        display: grid;
+        gap: 6px;
+      }
+      .field-stack .hint {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .inline-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .inline-form > input {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+      }
+      .token-list {
+        margin: 0 0 16px;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px var(--line);
+        list-style: none;
+      }
+      .token-list li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding: 10px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .token-list li:first-child {
+        border-top: 0;
+      }
+      .token-list li:nth-child(even) {
+        background: var(--surface-muted);
+      }
+      .token-list .hint {
+        font-size: 13px;
+      }
+      .note {
+        margin-top: 12px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--surface-muted);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .split {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+      }
+      .main-column {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 100dvh;
+      }
+      .credit {
+        margin-top: auto;
+        padding: 0 16px 28px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .credit a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      .sign-in:not([hidden]) {
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 20px;
+        min-height: 100dvh;
+        padding: 24px 16px;
+      }
+      .sign-in .card {
+        width: min(400px, 100%);
+        padding: 28px 24px 24px;
+      }
+      .sign-in .credit {
+        padding: 0;
+      }
+      .sign-in .brand {
+        padding: 0;
+        margin-bottom: 20px;
+      }
+      .sign-in-title {
+        margin-bottom: 4px;
+        color: var(--text);
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .sign-in form {
+        display: grid;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .sign-in label {
+        display: grid;
+        gap: 6px;
+        color: var(--text);
+        font-weight: 500;
+      }
+      #stream-view[aria-busy="true"] .page-head,
+      #stream-view[aria-busy="true"] .card:not(.danger-zone) {
+        opacity: 0.5;
+        pointer-events: none;
+        transition: opacity 0.15s;
+      }
+      .scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 19;
+        background: oklch(0.2 0.03 258 / 0.35);
+      }
+      .toast {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        z-index: 30;
+        width: fit-content;
+        max-width: 420px;
+        margin-left: auto;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--text);
+        color: var(--page);
+        box-shadow: 0 8px 24px oklch(0.2 0.03 258 / 0.2);
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: none;
+      }
+      .toast.error {
+        background: var(--danger);
+        color: #ffffff;
+      }
+      @media (max-width: 899px) {
+        .app:not([hidden]) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sidebar {
+          position: fixed;
+          inset: 0 auto 0 0;
+          z-index: 20;
+          width: min(300px, 86vw);
+          box-shadow: 0 0 32px oklch(0.2 0.03 258 / 0.2);
+          transform: translateX(-100%);
+          visibility: hidden;
+          transition:
+            transform 0.2s ease,
+            visibility 0s 0.2s;
+        }
+        .drawer-open .sidebar {
+          transform: none;
+          visibility: visible;
+          transition: transform 0.2s ease;
+        }
+        .menu {
+          display: inline-flex;
+        }
+      }
+      @media (max-width: 640px) {
+        .identity {
+          display: none;
+        }
+        .page-head,
+        .content {
+          padding-inline: 16px;
+        }
+        .page-head {
+          padding-top: 20px;
+        }
+        .page-head h1 {
+          font-size: 24px;
+          line-height: 30px;
+        }
+        .card-head {
+          padding: 16px 16px 0;
+        }
+        .card-body {
+          padding: 14px 16px 16px;
+        }
+        .card-foot {
+          padding: 12px 16px;
+        }
+        .setting,
+        .setting.toggle {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .setting.toggle {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .builder {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .condition-labels {
+          display: none;
+        }
+        .condition {
+          row-gap: 8px;
+          padding: 10px;
+          border-radius: 8px;
+          box-shadow: 0 0 0 1px var(--line);
+        }
+        .card-foot button,
+        .split button {
+          flex: 1 1 auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sidebar,
+        .toast,
+        .switch,
+        .switch::before {
+          transition: none;
+        }
+      }
+      .setting[hidden],
+      .builder[hidden],
+      .field-stack[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="6" fill="currentColor" />
+        <g fill="#ffffff">
+          <rect x="4" y="13" width="2" height="5" rx="0.75" />
+          <rect x="7" y="11" width="2" height="7" rx="0.75" />
+          <rect x="10" y="14" width="2" height="4" rx="0.75" />
+          <rect x="16" y="12" width="2" height="6" rx="0.75" />
+          <rect x="19" y="14" width="2" height="4" rx="0.75" />
+          <rect x="4" y="19.5" width="17" height="1.25" rx="0.625" opacity="0.6" />
+        </g>
+        <rect x="13" y="4.5" width="2" height="13.5" rx="0.75" fill="#fbb636" />
+      </symbol>
+    </svg>
+    <main id="sign-in" class="sign-in" hidden>
+      <section class="card">
+        <div class="brand">
+          <svg class="mark" aria-hidden="true"><use href="#logo" /></svg>
+          <span>xc-glr-r2</span>
+          <span class="role">Admin console</span>
+        </div>
+        <h1 class="sign-in-title">Sign in</h1>
+        <p class="hint">Enter the <code>ADMIN_TOKEN</code> secret to manage the streams of <span data-host></span>.</p>
+        <form name="signIn">
+          <label>
+            Admin token
+            <input name="token" type="password" autocomplete="current-password" enterkeyhint="go" required />
+          </label>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+      </section>
+      <footer class="credit">
+        Design based on the <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare dashboard</a>.
+        Not affiliated with or endorsed by Cloudflare.
+      </footer>
+    </main>
+
+    <div id="app" class="app" hidden>
+      <nav id="sidebar" class="sidebar" aria-label="Streams">
+        <div class="brand">
+          <svg class="mark" aria-hidden="true"><use href="#logo" /></svg>
+          <span>xc-glr-r2</span>
+          <span class="role">Admin console</span>
+        </div>
+        <button id="new-stream" class="nav-item" type="button">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          New stream
+        </button>
+        <div class="nav-label">Streams</div>
+        <ul id="stream-list" class="nav-list"></ul>
+        <div class="sidebar-foot">Version 1.1.0</div>
+      </nav>
+      <div id="scrim" class="scrim" hidden></div>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button id="menu" class="menu quiet" type="button" aria-controls="sidebar" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="sr">Show streams</span>
+          </button>
+          <div class="crumbs">
+            <span>Streams</span>
+            <span aria-hidden="true">/</span>
+            <strong id="crumb"></strong>
+          </div>
+          <span id="identity" class="identity" hidden></span>
+          <button id="sign-out" class="quiet" type="button">Sign out</button>
+        </header>
+
+        <main id="create-view" hidden>
+          <div class="page-head">
+            <h1>Create a stream</h1>
+            <p>Each stream has its own ingest URL, tokens, and settings. Point one XC Global Log Receiver at each stream.</p>
+          </div>
+          <div class="content">
+            <form name="create" class="card">
+              <div class="card-body">
+                <div class="setting">
+                  <label class="setting-text" for="new-stream-name">
+                    <strong>Name</strong>
+                    <span>Shown in this console only, such as Security events.</span>
+                  </label>
+                  <input id="new-stream-name" name="streamName" maxlength="64" required />
+                </div>
+                <div class="setting">
+                  <label class="setting-text" for="new-stream-type">
+                    <strong>Log type</strong>
+                    <span>The log type of the XC receiver that sends to this stream. It cannot change later.</span>
+                  </label>
+                  <select id="new-stream-type" name="logType"></select>
+                </div>
+              </div>
+              <div class="card-foot">
+                <button class="primary" type="submit">Create stream</button>
+              </div>
+            </form>
+          </div>
+        </main>
+
+        <main id="stream-view" hidden>
+          <div class="page-head">
+            <div class="title">
+              <h1 id="stream-title">Stream</h1>
+              <span id="stream-type" class="pill"></span>
+              <span id="stream-state" class="pill"><span class="dot"></span><span></span></span>
+            </div>
+            <p id="stream-dates"></p>
+          </div>
+          <div class="content">
+            <section class="card">
+              <div class="card-head">
+                <h2>Receiver</h2>
+                <p id="receiver-hint">Set this URL as the URI of an XC Global Log Receiver.</p>
+              </div>
+              <div class="card-body">
+                <div class="setting wide">
+                  <div class="inline-form">
+                    <label class="sr" for="ingest-uri">Ingest URL</label>
+                    <input id="ingest-uri" class="mono" readonly />
+                    <button id="copy-uri" type="button">Copy</button>
+                  </div>
+                </div>
+                <label class="setting toggle">
+                  <span class="setting-text">
+                    <strong>Accept batches</strong>
+                    <span>When off, the URL answers 404 and XC discards the batches it sends.</span>
+                  </span>
+                  <input id="accept-batches" class="switch" type="checkbox" />
+                </label>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Tokens</h2>
+                <p>XC sends one of these tokens in the Authorization header. The Worker keeps only their SHA-256 hashes.</p>
+              </div>
+              <div class="card-body">
+                <ul id="token-list" class="token-list"></ul>
+                <form name="token" class="inline-form">
+                  <label class="sr" for="new-token">New token</label>
+                  <input
+                    id="new-token"
+                    name="value"
+                    class="mono"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="Paste a token or generate one"
+                    required
+                  />
+                  <div class="buttons">
+                    <button id="generate-token" type="button">Generate</button>
+                    <button class="primary" type="submit">Add token</button>
+                  </div>
+                </form>
+                <p id="token-note" class="note" hidden>
+                  Copy this token into the XC receiver before you add it. It cannot be shown again.
+                </p>
+              </div>
+            </section>
+
+            <form name="settings" class="card">
+              <div class="card-head">
+                <h2>Settings</h2>
+                <p>New batches use saved changes within two minutes.</p>
+              </div>
+              <div class="card-body">
+                <div class="setting">
+                  <label class="setting-text" for="stream-name">
+                    <strong>Name</strong>
+                    <span>Shown in this console only.</span>
+                  </label>
+                  <input id="stream-name" name="streamName" maxlength="64" required />
+                </div>
+                <div id="namespace-setting" class="setting">
+                  <label class="setting-text" for="keep-namespace">
+                    <strong>Keep namespace</strong>
+                    <span>Records from other namespaces, and records without a namespace, are discarded.</span>
+                  </label>
+                  <input
+                    id="keep-namespace"
+                    name="keepNamespace"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="Every namespace"
+                  />
+                </div>
+                <div class="setting">
+                  <label class="setting-text" for="prefix">
+                    <strong>R2 prefix</strong>
+                    <span>The folder for the objects of this stream. A new stream uses its ID and log type.</span>
+                  </label>
+                  <div class="field-stack">
+                    <input id="prefix" name="prefix" class="mono" autocapitalize="off" autocorrect="off" spellcheck="false" />
+                    <span class="hint">Objects are stored as <code id="key-preview"></code></span>
+                  </div>
+                </div>
+                <div class="setting">
+                  <label class="setting-text" for="compression">
+                    <strong>Compression</strong>
+                    <span>Compression of the stored objects.</span>
+                  </label>
+                  <select id="compression" name="compression">
+                    <option value="gzip">gzip</option>
+                    <option value="uncompressed">Uncompressed</option>
+                  </select>
+                </div>
+                <div class="setting">
+                  <label class="setting-text" for="output-type">
+                    <strong>Output type</strong>
+                    <span>CSV output requires field names and starts with a header row.</span>
+                  </label>
+                  <select id="output-type" name="outputType">
+                    <option value="ndjson">NDJSON</option>
+                    <option value="csv">CSV</option>
+                  </select>
+                </div>
+                <div class="setting">
+                  <label class="setting-text" for="timestamp-format">
+                    <strong>Timestamp format</strong>
+                    <span id="timestamp-hint">Converts top-level timestamps.</span>
+                  </label>
+                  <select id="timestamp-format" name="timestampFormat">
+                    <option value="">As sent by XC</option>
+                    <option value="unixnano">unixnano</option>
+                    <option value="unix">unix</option>
+                    <option value="rfc3339">rfc3339</option>
+                    <option value="rfc3339ms">rfc3339ms</option>
+                    <option value="rfc3339ns">rfc3339ns</option>
+                  </select>
+                </div>
+                <div class="setting">
+                  <label class="setting-text" for="field-names">
+                    <strong>Field names</strong>
+                    <span>Top-level fields to keep, in order, separated by commas.</span>
+                  </label>
+                  <input
+                    id="field-names"
+                    name="fieldNames"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="Every field"
+                  />
+                </div>
+                <div class="setting wide">
+                  <div class="setting-head">
+                    <span class="setting-text">
+                      <strong>Filter</strong>
+                      <span id="filter-hint">Keeps the records that match. Without conditions, every record is kept.</span>
+                    </span>
+                    <button id="filter-mode" class="link" type="button">Edit as JSON</button>
+                  </div>
+                  <div id="filter-builder" class="builder">
+                    <div class="condition-labels" aria-hidden="true">
+                      <span>Field</span>
+                      <span>Operator</span>
+                      <span>Value</span>
+                    </div>
+                    <div id="filter-rows" class="conditions"></div>
+                    <span class="preview-label">Filter preview</span>
+                    <pre id="filter-preview" class="preview"></pre>
+                  </div>
+                  <div id="filter-json" class="field-stack" hidden>
+                    <label class="sr" for="filter">Filter as JSON</label>
+                    <textarea
+                      id="filter"
+                      name="filter"
+                      autocapitalize="off"
+                      autocorrect="off"
+                      spellcheck="false"
+                      placeholder='{"where": {"key": "rsp_code", "operator": "geq", "value": 400}}'
+                    ></textarea>
+                    <span id="filter-note" class="hint" hidden></span>
+                  </div>
+                </div>
+                <div class="setting wide">
+                  <label class="setting-text" for="fingerprints">
+                    <strong>mTLS fingerprints</strong>
+                    <span>SHA-256 fingerprints of the accepted client certificates, one per line.</span>
+                  </label>
+                  <textarea
+                    id="fingerprints"
+                    name="mtlsFingerprints"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="card-foot">
+                <button class="primary" type="submit">Save changes</button>
+              </div>
+            </form>
+
+            <section class="card danger-zone">
+              <div class="card-body split">
+                <div>
+                  <h2>Delete stream</h2>
+                  <p class="hint">The URL stops accepting batches within two minutes. Objects already stored in R2 remain.</p>
+                </div>
+                <button id="delete-stream" class="danger" type="button">Delete stream</button>
+              </div>
+            </section>
+          </div>
+        </main>
+        <footer class="credit">
+          Design based on the <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare dashboard</a>.
+          Not affiliated with or endorsed by Cloudflare.
+        </footer>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script id="page-data" type="application/json">"{{pageData}}"</script>
+    <script>
+      const TOKEN_KEY = "xc-glr-r2-admin";
+      const PAGE_DATA = JSON.parse(document.getElementById("page-data").textContent);
+      const LOG_TYPES = Object.fromEntries(
+        Object.entries(PAGE_DATA.logTypes).map(([type, phrase]) => [type, { label: capitalize(phrase), phrase }]),
+      );
+      const FIELD_GROUPS = PAGE_DATA.fieldGroups;
+      const signInForm = document.forms.signIn;
+      const createForm = document.forms.create;
+      const tokenForm = document.forms.token;
+      const settingsForm = document.forms.settings;
+      const fields = settingsForm.elements;
+      const streamList = document.getElementById("stream-list");
+      const tokenList = document.getElementById("token-list");
+      const tokenNote = document.getElementById("token-note");
+      const acceptSwitch = document.getElementById("accept-batches");
+      const uriField = document.getElementById("ingest-uri");
+      const deleteButton = document.getElementById("delete-stream");
+      const menuButton = document.getElementById("menu");
+      const scrim = document.getElementById("scrim");
+      const toast = document.getElementById("toast");
+      const drawerLayout = matchMedia("(max-width: 899px)");
+      const dates = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+      let adminToken = sessionStorage.getItem(TOKEN_KEY) ?? "";
+      let streams = [];
+      let currentId = null;
+      let toastTimer;
+      let deleteTimer;
+      let filterType = null;
+      let filterGroups = [[blankCondition()]];
+      let filterMode = "builder";
+
+      const FIELD_KINDS = Object.fromEntries(
+        Object.entries(FIELD_GROUPS).map(([type, groups]) => [type, new Map(groups.flatMap((group) => group.fields))]),
+      );
+      const OPERATOR_LABELS = {
+        eq: "equals",
+        "!eq": "does not equal",
+        contains: "contains",
+        "!contains": "does not contain",
+        startsWith: "starts with",
+        "!startsWith": "does not start with",
+        endsWith: "ends with",
+        "!endsWith": "does not end with",
+        in: "is in",
+        "!in": "is not in",
+        gt: "greater than",
+        geq: "greater than or equal to",
+        lt: "less than",
+        leq: "less than or equal to",
+      };
+      const OPERATORS_BY_KIND = {
+        text: ["eq", "!eq", "contains", "!contains", "startsWith", "!startsWith", "endsWith", "!endsWith", "in", "!in"],
+        number: ["eq", "!eq", "gt", "geq", "lt", "leq", "in", "!in"],
+        flag: ["eq", "!eq"],
+      };
+      const LIST_OPERATORS = new Set(["in", "!in"]);
+
+      for (const slot of document.querySelectorAll("[data-host]")) {
+        slot.textContent = location.host;
+      }
+      createForm.elements.logType.append(
+        ...Object.entries(LOG_TYPES).map(([type, { label }]) => new Option(label, type)),
+      );
+
+      function capitalize(text) {
+        return `${text[0].toUpperCase()}${text.slice(1)}`;
+      }
+
+      function flash(message, failed = false) {
+        toast.textContent = message;
+        toast.className = failed ? "toast show error" : "toast show";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+      }
+
+      class SignInRequired extends Error {}
+
+      async function adminFetch(method, path, payload) {
+        const headers = {};
+        if (adminToken !== "") {
+          headers.Authorization = `Bearer ${adminToken}`;
+        }
+        if (payload !== undefined) {
+          headers["Content-Type"] = "application/json";
+        }
+        let response;
+        try {
+          response = await fetch(`/admin${path}`, { method, headers, body: payload && JSON.stringify(payload) });
+        } catch {
+          throw new Error("The request did not reach the Worker. Reload the page if your Cloudflare Access session ended.");
+        }
+        if (response.redirected) {
+          throw new Error("Your Cloudflare Access session ended. Reload the page to sign in again.");
+        }
+        if (response.status === 401) {
+          const message = adminToken === "" ? "Enter the admin token." : "The admin token was not accepted.";
+          showSignIn();
+          throw new SignInRequired(message);
+        }
+        if (response.status === 204) {
+          return null;
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(`${capitalize(data.error ?? "the request failed")}.`);
+        }
+        return data;
+      }
+
+      async function showAccessIdentity() {
+        const response = await fetch("/cdn-cgi/access/get-identity").catch(() => null);
+        const identity = response?.ok ? await response.json().catch(() => null) : null;
+        const label = document.getElementById("identity");
+        label.textContent = typeof identity?.email === "string" ? identity.email : "";
+        label.hidden = label.textContent === "";
+      }
+
+      function signOut() {
+        if (adminToken === "") {
+          location.assign("/cdn-cgi/access/logout");
+          return;
+        }
+        showSignIn();
+      }
+
+      function showSignIn() {
+        adminToken = "";
+        streams = [];
+        currentId = null;
+        sessionStorage.removeItem(TOKEN_KEY);
+        setDrawer(false);
+        document.getElementById("app").hidden = true;
+        document.getElementById("sign-in").hidden = false;
+        signInForm.elements.token.focus();
+      }
+
+      async function signIn(token) {
+        adminToken = token;
+        streams = await adminFetch("GET", "/streams");
+        if (token === "") {
+          sessionStorage.removeItem(TOKEN_KEY);
+        } else {
+          sessionStorage.setItem(TOKEN_KEY, token);
+        }
+        document.getElementById("sign-in").hidden = true;
+        document.getElementById("app").hidden = false;
+        openStream(streams[0]?.id ?? null);
+        showAccessIdentity();
+      }
+
+      function setDrawer(open) {
+        document.body.classList.toggle("drawer-open", open);
+        scrim.hidden = !open;
+        menuButton.setAttribute("aria-expanded", String(open));
+      }
+
+      function currentStream() {
+        return streams.find((stream) => stream.id === currentId) ?? null;
+      }
+
+      function submitButton(form) {
+        return form.querySelector('button[type="submit"]');
+      }
+
+      async function whileBusy(button, label, task) {
+        const idle = button.textContent;
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        button.textContent = label;
+        try {
+          return await task();
+        } finally {
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+          if (button.textContent === label) {
+            button.textContent = idle;
+          }
+        }
+      }
+
+      function comparableName(name) {
+        return name.trim().replace(/\s+/g, " ");
+      }
+
+      function ensureNameFree(name, ownId) {
+        const wanted = comparableName(name);
+        const taken = streams.some(
+          (stream) =>
+            stream.id !== ownId &&
+            comparableName(stream.name).localeCompare(wanted, "en", { sensitivity: "accent" }) === 0,
+        );
+        if (taken) {
+          throw new Error(`A stream named "${wanted}" already exists.`);
+        }
+      }
+
+      function upsertStream(stream) {
+        const index = streams.findIndex((item) => item.id === stream.id);
+        if (index === -1) {
+          streams.push(stream);
+        } else {
+          streams[index] = stream;
+        }
+      }
+
+      function drawStreamList() {
+        streamList.replaceChildren(
+          ...streams.map((stream) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "nav-item";
+            button.dataset.stream = stream.id;
+            button.title = LOG_TYPES[stream.type].label;
+            button.setAttribute("aria-current", String(stream.id === currentId));
+            const dot = document.createElement("span");
+            dot.className = stream.enabled ? "dot on" : "dot";
+            const name = document.createElement("span");
+            name.className = "nav-name";
+            name.textContent = stream.name;
+            const state = document.createElement("span");
+            state.className = "sr";
+            state.textContent = stream.enabled ? ", accepting batches" : ", paused";
+            button.append(dot, name, state);
+            const item = document.createElement("li");
+            item.append(button);
+            return item;
+          }),
+        );
+        document.getElementById("new-stream").setAttribute("aria-current", String(currentId === null));
+      }
+
+      function drawHeader(stream) {
+        document.getElementById("crumb").textContent = stream.name;
+        document.getElementById("stream-title").textContent = stream.name;
+        const logType = LOG_TYPES[stream.type];
+        document.getElementById("stream-type").textContent = logType.label;
+        document.getElementById("receiver-hint").textContent =
+          `Set this URL as the URI of an XC Global Log Receiver for ${logType.phrase}.`;
+        const [dot, label] = document.getElementById("stream-state").children;
+        dot.className = stream.enabled ? "dot on" : "dot";
+        label.textContent = stream.enabled ? "Accepting batches" : "Paused";
+        document.getElementById("stream-dates").textContent =
+          `ID ${stream.id} · Created ${dates.format(new Date(stream.created))} · Updated ${dates.format(new Date(stream.updated))}`;
+      }
+
+      function drawTokens(stream) {
+        if (stream.tokens.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "hint";
+          empty.textContent = "No tokens. The stream accepts requests without a token unless mTLS fingerprints are set.";
+          tokenList.replaceChildren(empty);
+          return;
+        }
+        tokenList.replaceChildren(
+          ...stream.tokens.map((token) => {
+            const hint = document.createElement("code");
+            hint.textContent = `•••• ${token.hint}`;
+            const added = document.createElement("div");
+            added.className = "hint";
+            added.textContent = `Added ${dates.format(new Date(token.created))}`;
+            const details = document.createElement("div");
+            details.append(hint, added);
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove";
+            remove.dataset.token = token.id;
+            remove.textContent = "Remove";
+            const item = document.createElement("li");
+            item.append(details, remove);
+            return item;
+          }),
+        );
+      }
+
+      function fillSettings(stream) {
+        const { settings } = stream;
+        document.getElementById("namespace-setting").hidden = stream.type === "dns-request-logs";
+        fields.streamName.value = stream.name;
+        fields.keepNamespace.value = settings.keepNamespace;
+        fields.prefix.value = settings.prefix;
+        fields.compression.value = settings.compression;
+        fields.outputType.value = settings.outputType;
+        fields.timestampFormat.value = settings.timestampFormat;
+        fields.fieldNames.value = settings.fieldNames.join(", ");
+        fillFilter(stream);
+        fields.mtlsFingerprints.value = settings.mtlsFingerprints.join("\n");
+        drawKeyPreview();
+        drawTimestampExample();
+      }
+
+      function drawKeyPreview() {
+        const stream = currentStream();
+        const prefix = fields.prefix.value
+          .trim()
+          .replace(/^\/+|\/+$/g, "")
+          .replaceAll("{type}", stream?.type ?? "{type}")
+          .replaceAll("{stream}", stream?.id ?? "{stream}");
+        const extension = `${fields.outputType.value === "csv" ? ".csv" : ".ndjson"}${fields.compression.value === "gzip" ? ".gz" : ""}`;
+        const now = new Date().toISOString();
+        const folder = `${now.slice(0, 10)}/${now.slice(11, 13)}/`;
+        document.getElementById("key-preview").textContent = `${prefix === "" ? "" : `${prefix}/`}${folder}…${extension}`;
+      }
+
+      function blankCondition() {
+        return { field: "", operator: "eq", value: "" };
+      }
+
+      function fieldKind(name) {
+        return FIELD_KINDS[filterType]?.get(name);
+      }
+
+      function listOf(names) {
+        return names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+      }
+
+      function conditionOf(row, strict) {
+        const kind = fieldKind(row.field);
+        if (kind === undefined) {
+          return null;
+        }
+        const condition = { key: row.field, operator: row.operator };
+        if (kind === "flag") {
+          return { ...condition, value: row.value !== "false" };
+        }
+        const typed = (text) => {
+          const number = Number(text);
+          if (kind === "text" || (text !== "" && Number.isFinite(number))) {
+            return kind === "text" ? text : number;
+          }
+          if (strict) {
+            throw new Error(`The value for ${row.field} must be a number.`);
+          }
+          return text;
+        };
+        if (LIST_OPERATORS.has(row.operator)) {
+          const values = row.value
+            .split(",")
+            .map((item) => item.trim())
+            .filter((item) => item !== "");
+          if (strict && values.length === 0) {
+            throw new Error(`Enter one or more values for ${row.field}, separated by commas.`);
+          }
+          return { ...condition, value: values.map(typed) };
+        }
+        const value = row.value.trim();
+        if (strict && value === "") {
+          throw new Error(`Enter a value for ${row.field}.`);
+        }
+        return { ...condition, value: typed(value) };
+      }
+
+      function filterFromGroups(strict) {
+        const branches = filterGroups
+          .map((group) => group.map((row) => conditionOf(row, strict)).filter((condition) => condition !== null))
+          .filter((group) => group.length > 0)
+          .map((group) => (group.length === 1 ? group[0] : { and: group }));
+        if (branches.length === 0) {
+          return "";
+        }
+        return JSON.stringify({ where: branches.length === 1 ? branches[0] : { or: branches } });
+      }
+
+      function rowFromCondition(node) {
+        const keys = node !== null && typeof node === "object" && !Array.isArray(node) ? Object.keys(node) : [];
+        if (keys.length !== 3 || !["key", "operator", "value"].every((key) => keys.includes(key))) {
+          return null;
+        }
+        const kind = fieldKind(node.key);
+        if (kind === undefined || !OPERATORS_BY_KIND[kind].includes(node.operator)) {
+          return null;
+        }
+        const list = LIST_OPERATORS.has(node.operator);
+        const values = list && Array.isArray(node.value) ? node.value : [node.value];
+        const fits = (item) => {
+          if (kind === "flag") {
+            return item === true || item === false || item === "true" || item === "false";
+          }
+          if (kind === "number") {
+            return (typeof item === "number" || typeof item === "string") && item !== "" && Number.isFinite(Number(item));
+          }
+          return typeof item === "string" && item === item.trim() && !(list && item.includes(","));
+        };
+        if (list !== Array.isArray(node.value) || values.length === 0 || !values.every(fits)) {
+          return null;
+        }
+        return { field: node.key, operator: node.operator, value: values.map(String).join(", ") };
+      }
+
+      function groupsFromFilter(text) {
+        if (text.trim() === "") {
+          return [[blankCondition()]];
+        }
+        let where;
+        try {
+          where = JSON.parse(text).where;
+        } catch {
+          return null;
+        }
+        const listUnder = (node, key) =>
+          node !== null &&
+          typeof node === "object" &&
+          Object.keys(node).length === 1 &&
+          Array.isArray(node[key]) &&
+          node[key].length > 0
+            ? node[key]
+            : null;
+        const groupOf = (node) => {
+          const row = rowFromCondition(node);
+          if (row !== null) {
+            return [row];
+          }
+          const rows = listUnder(node, "and")?.map(rowFromCondition) ?? null;
+          return rows?.every((item) => item !== null) ? rows : null;
+        };
+        const branches = listUnder(where, "or");
+        if (branches === null) {
+          const group = groupOf(where);
+          return group === null ? null : [group];
+        }
+        const groups = branches.map(groupOf);
+        return groups.every((group) => group !== null) ? groups : null;
+      }
+
+      function filterProblem(text) {
+        const keys = new Set();
+        const collect = (node) => {
+          if (node === null || typeof node !== "object") {
+            return;
+          }
+          if (typeof node.key === "string") {
+            keys.add(node.key);
+          }
+          for (const children of [node.and, node.or]) {
+            if (Array.isArray(children)) {
+              children.forEach(collect);
+            }
+          }
+        };
+        try {
+          collect(JSON.parse(text).where);
+        } catch {
+          return "it is not valid JSON";
+        }
+        const foreign = [...keys].filter((key) => fieldKind(key) === undefined);
+        if (foreign.length > 0) {
+          return `it uses ${listOf(foreign)}, which ${LOG_TYPES[filterType].phrase} do not have`;
+        }
+        return "it holds conditions or nesting that the builder does not offer";
+      }
+
+      function drawFilterPreview() {
+        const filter = filterFromGroups(false);
+        document.getElementById("filter-preview").textContent =
+          filter === "" ? "No conditions. Every record is kept." : filter;
+      }
+
+      function conditionRow(row, groupIndex, rowIndex) {
+        const kind = fieldKind(row.field);
+        const field = document.createElement("select");
+        field.className = "mono";
+        field.dataset.part = "field";
+        field.setAttribute("aria-label", "Field");
+        field.append(new Option("Select a field", "", false, kind === undefined));
+        for (const group of FIELD_GROUPS[filterType] ?? []) {
+          const options = document.createElement("optgroup");
+          options.label = group.label;
+          options.append(...group.fields.map(([name]) => new Option(name, name, false, name === row.field)));
+          field.append(options);
+        }
+        const operator = document.createElement("select");
+        operator.dataset.part = "operator";
+        operator.setAttribute("aria-label", "Operator");
+        operator.disabled = kind === undefined;
+        operator.append(
+          ...OPERATORS_BY_KIND[kind ?? "text"].map(
+            (name) => new Option(OPERATOR_LABELS[name], name, false, name === row.operator),
+          ),
+        );
+        let value;
+        if (kind === "flag") {
+          value = document.createElement("select");
+          value.append(
+            new Option("true", "true", false, row.value !== "false"),
+            new Option("false", "false", false, row.value === "false"),
+          );
+        } else {
+          value = document.createElement("input");
+          value.value = row.value;
+          value.disabled = kind === undefined;
+          value.autocapitalize = "off";
+          value.spellcheck = false;
+          if (kind !== undefined) {
+            value.placeholder = LIST_OPERATORS.has(row.operator)
+              ? "Values separated by commas"
+              : kind === "number"
+                ? "A number"
+                : "Value";
+          }
+        }
+        value.dataset.part = "value";
+        value.setAttribute("aria-label", "Value");
+        const actions = document.createElement("div");
+        actions.className = "condition-actions";
+        for (const [action, label] of [
+          ["and", "And"],
+          ["or", "Or"],
+        ]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.action = action;
+          button.textContent = label;
+          actions.append(button);
+        }
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "quiet icon-button";
+        remove.dataset.action = "remove";
+        remove.setAttribute("aria-label", "Remove condition");
+        remove.innerHTML =
+          '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        actions.append(remove);
+        const container = document.createElement("div");
+        container.className = "condition";
+        container.dataset.group = String(groupIndex);
+        container.dataset.row = String(rowIndex);
+        container.append(field, operator, value, actions);
+        return container;
+      }
+
+      function drawFilterBuilder(focus) {
+        const rows = document.getElementById("filter-rows");
+        const nodes = [];
+        filterGroups.forEach((group, groupIndex) => {
+          if (groupIndex > 0) {
+            const joiner = document.createElement("div");
+            joiner.className = "joiner or";
+            joiner.textContent = "or";
+            nodes.push(joiner);
+          }
+          group.forEach((row, rowIndex) => {
+            if (rowIndex > 0) {
+              const joiner = document.createElement("div");
+              joiner.className = "joiner";
+              joiner.textContent = "and";
+              nodes.push(joiner);
+            }
+            nodes.push(conditionRow(row, groupIndex, rowIndex));
+          });
+        });
+        rows.replaceChildren(...nodes);
+        drawFilterPreview();
+        if (focus !== undefined) {
+          const [groupIndex, rowIndex, part] = focus;
+          rows.querySelector(`[data-group="${groupIndex}"][data-row="${rowIndex}"] [data-part="${part}"]`)?.focus();
+        }
+      }
+
+      function setFilterMode(mode) {
+        filterMode = mode;
+        document.getElementById("filter-builder").hidden = mode !== "builder";
+        document.getElementById("filter-json").hidden = mode !== "json";
+        document.getElementById("filter-mode").textContent = mode === "builder" ? "Edit as JSON" : "Use the builder";
+      }
+
+      function fillFilter(stream) {
+        filterType = stream.type;
+        document.getElementById("filter-hint").textContent =
+          `Keeps the ${LOG_TYPES[stream.type].phrase} that match. Without conditions, every record is kept.`;
+        fields.filter.value = stream.settings.filter;
+        const groups = groupsFromFilter(stream.settings.filter);
+        const note = document.getElementById("filter-note");
+        note.hidden = groups !== null;
+        if (groups === null) {
+          note.textContent = `The builder cannot show this filter because ${filterProblem(stream.settings.filter)}.`;
+          setFilterMode("json");
+          return;
+        }
+        filterGroups = groups;
+        setFilterMode("builder");
+        drawFilterBuilder();
+      }
+
+      function drawTimestampExample() {
+        const seconds = 1768469412;
+        const nanos = "345678901";
+        const base = new Date(seconds * 1000).toISOString().slice(0, 19);
+        const examples = {
+          unixnano: `${seconds}${nanos}`,
+          unix: String(seconds),
+          rfc3339: `${base}Z`,
+          rfc3339ms: `${base}.${nanos.slice(0, 3)}Z`,
+          rfc3339ns: `${base}.${nanos}Z`,
+        };
+        const format = fields.timestampFormat.value;
+        const sample = document.createElement("code");
+        sample.textContent = examples[format] ?? `${base}.${nanos}Z`;
+        document
+          .getElementById("timestamp-hint")
+          .replaceChildren(
+            format === "" ? "Keeps the timestamps as XC sends them, such as " : "Converts top-level timestamps, for example to ",
+            sample,
+            ".",
+          );
+      }
+
+      function refresh(stream) {
+        upsertStream(stream);
+        drawStreamList();
+        drawHeader(stream);
+        drawTokens(stream);
+      }
+
+      function openStream(id) {
+        currentId = id;
+        resetDeleteButton();
+        drawStreamList();
+        const stream = currentStream();
+        document.getElementById("create-view").hidden = stream !== null;
+        document.getElementById("stream-view").hidden = stream === null;
+        if (stream === null) {
+          document.getElementById("crumb").textContent = "New stream";
+          return;
+        }
+        drawHeader(stream);
+        drawTokens(stream);
+        fillSettings(stream);
+        uriField.value = `${location.origin}/streams/${stream.id}`;
+        acceptSwitch.checked = stream.enabled;
+        tokenForm.reset();
+        tokenNote.hidden = true;
+      }
+
+      function resetDeleteButton() {
+        clearTimeout(deleteTimer);
+        deleteButton.classList.remove("armed");
+        deleteButton.textContent = "Delete stream";
+      }
+
+      addEventListener("unhandledrejection", (event) => {
+        event.preventDefault();
+        flash(event.reason?.message ?? String(event.reason), true);
+      });
+
+      addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setDrawer(false);
+        }
+      });
+
+      drawerLayout.addEventListener("change", () => setDrawer(false));
+      for (const field of [fields.prefix, fields.compression, fields.outputType]) {
+        field.addEventListener("input", drawKeyPreview);
+      }
+      fields.timestampFormat.addEventListener("input", drawTimestampExample);
+
+      const filterRows = document.getElementById("filter-rows");
+      const conditionAt = (target) => {
+        const container = target.closest(".condition");
+        return container === null ? null : { group: Number(container.dataset.group), row: Number(container.dataset.row) };
+      };
+
+      filterRows.addEventListener("input", (event) => {
+        const at = conditionAt(event.target);
+        const part = event.target.dataset.part;
+        if (at === null || part === undefined) {
+          return;
+        }
+        const row = filterGroups[at.group][at.row];
+        if (part === "field") {
+          const before = fieldKind(row.field);
+          row.field = event.target.value;
+          const kind = fieldKind(row.field);
+          if (kind !== undefined && !OPERATORS_BY_KIND[kind].includes(row.operator)) {
+            row.operator = "eq";
+          }
+          if (kind === "flag") {
+            row.value = "true";
+          } else if (before === "flag") {
+            row.value = "";
+          }
+          drawFilterBuilder([at.group, at.row, part]);
+          return;
+        }
+        row[part] = event.target.value;
+        if (part === "operator") {
+          drawFilterBuilder([at.group, at.row, part]);
+          return;
+        }
+        drawFilterPreview();
+      });
+
+      filterRows.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
+        const at = button === null ? null : conditionAt(button);
+        if (at === null) {
+          return;
+        }
+        if (button.dataset.action === "and") {
+          filterGroups[at.group].splice(at.row + 1, 0, blankCondition());
+          drawFilterBuilder([at.group, at.row + 1, "field"]);
+        } else if (button.dataset.action === "or") {
+          filterGroups.splice(at.group + 1, 0, [blankCondition()]);
+          drawFilterBuilder([at.group + 1, 0, "field"]);
+        } else {
+          filterGroups[at.group].splice(at.row, 1);
+          filterGroups = filterGroups.filter((group) => group.length > 0);
+          if (filterGroups.length === 0) {
+            filterGroups = [[blankCondition()]];
+          }
+          drawFilterBuilder();
+        }
+      });
+
+      document.getElementById("filter-mode").addEventListener("click", () => {
+        if (filterMode === "builder") {
+          const filter = filterFromGroups(false);
+          fields.filter.value = filter === "" ? "" : JSON.stringify(JSON.parse(filter), null, 2);
+          document.getElementById("filter-note").hidden = true;
+          setFilterMode("json");
+          fields.filter.focus();
+          return;
+        }
+        const groups = groupsFromFilter(fields.filter.value);
+        if (groups === null) {
+          flash(
+            `The builder cannot show this filter because ${filterProblem(fields.filter.value)}. Keep editing it as JSON.`,
+            true,
+          );
+          return;
+        }
+        filterGroups = groups;
+        setFilterMode("builder");
+        drawFilterBuilder();
+      });
+
+      menuButton.addEventListener("click", () => setDrawer(!document.body.classList.contains("drawer-open")));
+      scrim.addEventListener("click", () => setDrawer(false));
+      document.getElementById("sign-out").addEventListener("click", signOut);
+
+      signInForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        await whileBusy(submitButton(signInForm), "Signing in…", () => signIn(signInForm.elements.token.value.trim()));
+        signInForm.reset();
+      });
+
+      document.getElementById("new-stream").addEventListener("click", () => {
+        openStream(null);
+        setDrawer(false);
+        createForm.elements.streamName.focus();
+      });
+
+      streamList.addEventListener("click", (event) => {
+        const id = event.target.closest("[data-stream]")?.dataset.stream;
+        if (id !== undefined) {
+          openStream(id);
+          setDrawer(false);
+          scrollTo({ top: 0 });
+        }
+      });
+
+      createForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        ensureNameFree(createForm.elements.streamName.value, null);
+        const stream = await whileBusy(submitButton(createForm), "Creating…", () =>
+          adminFetch("POST", "/streams", {
+            name: createForm.elements.streamName.value,
+            type: createForm.elements.logType.value,
+          }),
+        );
+        createForm.reset();
+        upsertStream(stream);
+        openStream(stream.id);
+        flash("Stream created. Add a token, then set the URL in the XC receiver.");
+      });
+
+      acceptSwitch.addEventListener("change", async () => {
+        const enabled = acceptSwitch.checked;
+        acceptSwitch.disabled = true;
+        try {
+          refresh(await adminFetch("PUT", `/streams/${currentId}`, { enabled }));
+          flash(enabled ? "The stream accepts batches again." : "Stream paused.");
+        } catch (error) {
+          acceptSwitch.checked = !enabled;
+          throw error;
+        } finally {
+          acceptSwitch.disabled = false;
+        }
+      });
+
+      document.getElementById("copy-uri").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(uriField.value);
+          flash("URL copied.");
+        } catch {
+          uriField.select();
+          flash("The browser blocked the clipboard. The URL is selected for copying.", true);
+        }
+      });
+
+      document.getElementById("generate-token").addEventListener("click", () => {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        tokenForm.elements.value.value = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        tokenNote.hidden = false;
+      });
+
+      tokenForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const stream = await whileBusy(submitButton(tokenForm), "Adding…", () =>
+          adminFetch("POST", `/streams/${currentId}/tokens`, { token: tokenForm.elements.value.value.trim() }),
+        );
+        refresh(stream);
+        tokenForm.reset();
+        tokenNote.hidden = true;
+        flash("Token added.");
+      });
+
+      tokenList.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-token]");
+        if (button !== null) {
+          const stream = await whileBusy(button, "Removing…", () =>
+            adminFetch("DELETE", `/streams/${currentId}/tokens/${button.dataset.token}`),
+          );
+          refresh(stream);
+          flash("Token removed.");
+        }
+      });
+
+      settingsForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        ensureNameFree(fields.streamName.value, currentId);
+        const stream = await whileBusy(submitButton(settingsForm), "Saving…", () =>
+          adminFetch("PUT", `/streams/${currentId}`, {
+            name: fields.streamName.value,
+            settings: {
+              keepNamespace: currentStream()?.type === "dns-request-logs" ? "" : fields.keepNamespace.value,
+              prefix: fields.prefix.value,
+              compression: fields.compression.value,
+              outputType: fields.outputType.value,
+              timestampFormat: fields.timestampFormat.value,
+              fieldNames: fields.fieldNames.value.split(","),
+              filter: filterMode === "builder" ? filterFromGroups(true) : fields.filter.value,
+              mtlsFingerprints: fields.mtlsFingerprints.value.split(/\s+/),
+            },
+          }),
+        );
+        refresh(stream);
+        fillSettings(stream);
+        flash("Changes saved.");
+      });
+
+      deleteButton.addEventListener("click", async () => {
+        if (!deleteButton.classList.contains("armed")) {
+          deleteButton.classList.add("armed");
+          deleteButton.textContent = "Confirm deletion";
+          deleteTimer = setTimeout(resetDeleteButton, 4000);
+          return;
+        }
+        clearTimeout(deleteTimer);
+        const view = document.getElementById("stream-view");
+        view.setAttribute("aria-busy", "true");
+        try {
+          await whileBusy(deleteButton, "Deleting…", async () => {
+            await adminFetch("DELETE", `/streams/${currentId}`);
+            streams = streams.filter((stream) => stream.id !== currentId);
+            openStream(streams[0]?.id ?? null);
+          });
+          flash("Stream deleted. Objects already stored in R2 remain.");
+        } finally {
+          view.removeAttribute("aria-busy");
+          resetDeleteButton();
+        }
+      });
+
+      const storedToken = adminToken;
+      signIn(storedToken).catch((error) => {
+        if (!(error instanceof SignInRequired && storedToken === "")) {
+          flash(error.message, true);
+        }
+        if (document.getElementById("app").hidden) {
+          showSignIn();
+        }
+      });
+    </script>
+  </body>
+</html>
